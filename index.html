@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZ-104 Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface2: #1a1a24;
+  --border: #2a2a3a;
+  --accent: #6366f1;
+  --accent2: #06b6d4;
+  --accent3: #f59e0b;
+  --green: #10b981;
+  --red: #ef4444;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --text3: #64748b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Mono',monospace;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+/* GRID BACKGROUND */
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(99,102,241,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+
+/* LAYOUT */
+.app{display:flex;min-height:100vh;position:relative;z-index:1}
+
+/* SIDEBAR */
+.sidebar{width:280px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-track{background:transparent}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+.logo{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
+.logo-badge{display:inline-block;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;color:var(--accent);background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);padding:3px 10px;border-radius:3px;margin-bottom:8px}
+.logo h1{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--text);line-height:1.2}
+.logo p{font-size:11px;color:var(--text3);margin-top:4px}
+
+.nav-section{padding:12px 12px 4px}
+.nav-section-label{font-size:9px;font-weight:500;letter-spacing:.12em;color:var(--text3);text-transform:uppercase;padding:0 8px;margin-bottom:6px}
+
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer;transition:all .15s;border:1px solid transparent;margin-bottom:2px}
+.nav-item:hover{background:var(--surface2);border-color:var(--border)}
+.nav-item.active{background:rgba(99,102,241,.1);border-color:rgba(99,102,241,.3)}
+.nav-item .nav-num{font-size:10px;color:var(--text3);font-weight:500;min-width:22px}
+.nav-item .nav-title{font-size:12px;color:var(--text2);line-height:1.3;flex:1}
+.nav-item.active .nav-title{color:var(--text)}
+.nav-item .nav-score{font-size:10px;color:var(--text3);white-space:nowrap}
+.nav-item.active .nav-score{color:var(--accent)}
+
+/* MAIN */
+.main{flex:1;padding:32px;max-width:900px}
+
+/* SECTION HEADER */
+.section-header{margin-bottom:28px}
+.section-tag{font-size:10px;letter-spacing:.15em;color:var(--accent2);font-weight:500;text-transform:uppercase;margin-bottom:8px}
+.section-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--text);line-height:1.2;margin-bottom:6px}
+.section-meta{font-size:12px;color:var(--text3)}
+
+/* TABS */
+.tabs{display:flex;gap:4px;margin-bottom:24px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:4px}
+.tab{flex:1;padding:8px;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;border:none;border-radius:5px;cursor:pointer;transition:all .15s;color:var(--text3);background:transparent}
+.tab.active{background:var(--accent);color:white}
+.tab:hover:not(.active){color:var(--text);background:var(--surface2)}
+
+/* KNOWLEDGE PANEL */
+.knowledge-panel{display:none}
+.knowledge-panel.visible{display:block}
+.knowledge-grid{display:grid;gap:12px}
+
+.k-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;transition:border-color .2s}
+.k-card:hover{border-color:var(--accent2)}
+.k-card-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.k-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.k-card-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--text)}
+.k-points{display:flex;flex-direction:column;gap:5px}
+.k-point{font-size:12px;color:var(--text2);line-height:1.6;padding-left:12px;position:relative}
+.k-point::before{content:'›';position:absolute;left:0;color:var(--accent2)}
+.k-point strong{color:var(--text)}
+.k-point code{background:var(--surface2);border:1px solid var(--border);padding:1px 5px;border-radius:3px;font-size:11px;color:var(--accent3)}
+
+/* TABLE */
+.k-table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px}
+.k-table th{background:var(--surface2);color:var(--text3);font-weight:500;padding:6px 10px;text-align:left;border:1px solid var(--border)}
+.k-table td{padding:6px 10px;border:1px solid var(--border);color:var(--text2);vertical-align:top}
+.k-table tr:nth-child(even) td{background:rgba(255,255,255,.01)}
+.tag-yes{color:var(--green)}
+.tag-no{color:var(--red)}
+
+/* QUIZ PANEL */
+.quiz-panel{display:none}
+.quiz-panel.visible{display:block}
+.quiz-score-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.score-box{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center}
+.score-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--text)}
+.score-lbl{font-size:10px;color:var(--text3);margin-top:2px;letter-spacing:.05em}
+.prog-wrap{margin-bottom:20px}
+.prog-bg{height:3px;background:var(--surface2);border-radius:2px}
+.prog-fill{height:100%;border-radius:2px;background:var(--accent);transition:width .3s}
+.prog-txt{font-size:11px;color:var(--text3);text-align:right;margin-top:4px}
+
+.q-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:12px;transition:border-color .2s}
+.q-card.answered{border-color:var(--border)}
+.q-num{font-size:10px;color:var(--text3);letter-spacing:.08em;margin-bottom:6px}
+.q-text{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--text);line-height:1.55;margin-bottom:14px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{text-align:left;padding:10px 14px;font-family:'DM Mono',monospace;font-size:12px;border:1px solid var(--border);border-radius:7px;cursor:pointer;background:var(--bg);color:var(--text2);line-height:1.5;transition:all .15s;width:100%}
+.opt:hover:not([disabled]){border-color:var(--accent);color:var(--text);background:rgba(99,102,241,.05)}
+.opt.correct{background:rgba(16,185,129,.08);border-color:#10b981;color:#10b981}
+.opt.wrong{background:rgba(239,68,68,.08);border-color:#ef4444;color:#ef4444}
+.explain{font-size:12px;color:var(--text3);margin-top:10px;padding:10px 12px;background:var(--surface2);border-radius:6px;border-left:2px solid var(--accent2);line-height:1.7;display:none}
+.explain strong{color:var(--text2)}
+
+/* HOME */
+.home-screen{display:none}
+.home-screen.visible{display:block}
+.home-hero{text-align:center;padding:40px 20px 32px}
+.home-hero .badge{display:inline-block;font-size:10px;letter-spacing:.15em;color:var(--accent);background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);padding:4px 14px;border-radius:3px;margin-bottom:16px}
+.home-hero h2{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;line-height:1.15;margin-bottom:12px}
+.home-hero h2 span{color:var(--accent)}
+.home-hero p{font-size:13px;color:var(--text3);max-width:500px;margin:0 auto;line-height:1.7}
+.home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 32px}
+.stat-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;text-align:center}
+.stat-val{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--accent)}
+.stat-lbl{font-size:11px;color:var(--text3);margin-top:4px}
+.section-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.section-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:12px}
+.section-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.section-card .sc-num{font-size:11px;color:var(--text3);min-width:28px}
+.section-card .sc-info{flex:1}
+.section-card .sc-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px}
+.section-card .sc-sub{font-size:11px;color:var(--text3)}
+.section-card .sc-arrow{color:var(--text3);font-size:16px}
+.section-card:hover .sc-arrow{color:var(--accent)}
+
+@media(max-width:768px){
+  .sidebar{display:none}
+  .main{padding:16px}
+  .home-stats{grid-template-columns:repeat(3,1fr)}
+  .section-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="sidebar">
+    <div class="logo">
+      <div class="logo-badge">AZ-104</div>
+      <h1>Study Guide</h1>
+      <p>Azure Administrator</p>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Menu</div>
+      <div class="nav-item active" onclick="showHome(this)">
+        <span class="nav-num">⌂</span>
+        <span class="nav-title">Tổng quan</span>
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Các phần</div>
+      <div id="navList"></div>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- HOME -->
+    <div class="home-screen visible" id="homeScreen">
+      <div class="home-hero">
+        <div class="badge">MICROSOFT AZURE</div>
+        <h2>Luyện thi<br><span>AZ-104</span> cùng AI</h2>
+        <p>Kiến thức cần nhớ + 10 câu hỏi cho mỗi phần. Chọn một chủ đề bên dưới để bắt đầu.</p>
+      </div>
+      <div class="home-stats">
+        <div class="stat-box"><div class="stat-val" id="totalSections">0</div><div class="stat-lbl">Chủ đề</div></div>
+        <div class="stat-box"><div class="stat-val" id="totalQ">0</div><div class="stat-lbl">Câu hỏi</div></div>
+        <div class="stat-box"><div class="stat-val" id="totalDone">0</div><div class="stat-lbl">Đã làm</div></div>
+      </div>
+      <div class="section-grid" id="sectionGrid"></div>
+    </div>
+
+    <!-- SECTION VIEW -->
+    <div id="sectionView" style="display:none">
+      <div class="section-header">
+        <div class="section-tag" id="viewTag"></div>
+        <div class="section-title" id="viewTitle"></div>
+        <div class="section-meta" id="viewMeta"></div>
+      </div>
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('knowledge',this)">📚 Kiến thức</button>
+        <button class="tab" onclick="switchTab('quiz',this)">✏️ Câu hỏi (10)</button>
+      </div>
+      <div class="knowledge-panel visible" id="knowledgePanel"></div>
+      <div class="quiz-panel" id="quizPanel"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SECTIONS = [
+{
+  id:1, num:"12", title:"Azure Virtual Machines",
+  tag:"Compute",
+  knowledge:[
+    {icon:"💻",color:"rgba(99,102,241,.15)",title:"VM Sizes & Series",points:[
+      "<strong>D-series</strong>: General purpose – web servers, databases nhỏ, dev/test",
+      "<strong>E-series</strong>: Memory optimized – in-memory databases, SAP HANA",
+      "<strong>F-series</strong>: Compute optimized – batch processing, game servers",
+      "<strong>N-series</strong>: GPU – AI/ML, rendering, deep learning",
+      "<strong>L-series</strong>: Storage optimized – NoSQL databases, big data"
+    ]},
+    {icon:"💾",color:"rgba(6,182,212,.15)",title:"Disk Types",points:[
+      "<strong>Standard HDD</strong>: Rẻ nhất, backup/archive, không yêu cầu performance",
+      "<strong>Standard SSD</strong>: Web servers, lightly used enterprise apps",
+      "<strong>Premium SSD</strong>: Production databases – single-digit ms latency, SLA 99.9%",
+      "<strong>Ultra Disk</strong>: SAP HANA, top-tier Oracle – sub-ms latency, 160K IOPS",
+      "Temporary disk (D:) bị <strong>mất khi deallocate</strong> – không lưu data quan trọng"
+    ]},
+    {icon:"🏗️",color:"rgba(245,158,11,.15)",title:"Availability Options",points:[
+      "<strong>Single VM + Premium SSD</strong>: SLA 99.9%",
+      "<strong>Availability Set</strong>: 3 Fault Domains + 5 Update Domains → SLA 99.95%",
+      "<strong>Availability Zones</strong>: 2+ VMs trong 2+ AZs → SLA 99.99%",
+      "Fault Domain = rack vật lý riêng (nguồn điện + switch riêng)",
+      "Update Domain = maintenance window riêng (không restart cùng lúc)"
+    ]},
+    {icon:"⚖️",color:"rgba(16,185,129,.15)",title:"VM Scale Sets (VMSS)",points:[
+      "Tự động scale dựa trên <strong>CPU, memory, custom metrics, schedule</strong>",
+      "Scale-in policy mặc định: <strong>NewestVM first</strong>",
+      "Kết hợp với <strong>Azure Load Balancer</strong> hoặc <strong>Application Gateway</strong>",
+      "Hỗ trợ <strong>Spot VMs</strong> để giảm chi phí (có thể bị evict)"
+    ]},
+    {icon:"🔒",color:"rgba(239,68,68,.15)",title:"Security & Access",points:[
+      "<strong>Azure Bastion</strong>: RDP/SSH qua browser HTTPS 443, không cần public IP",
+      "<strong>JIT VM Access</strong>: Lock management ports, mở theo request trong X giờ",
+      "<strong>Managed Identity</strong>: App trên VM authenticate với Azure services không cần credentials",
+      "<strong>Proximity Placement Group</strong>: VMs gần nhau vật lý → giảm latency"
+    ]}
+  ],
+  questions:[
+    {q:"Single VM muốn đạt SLA 99.9%. Điều kiện bắt buộc?",opts:["Phải có 2 VMs","Dùng Premium SSD hoặc Ultra Disk cho tất cả OS và data disks","Phải trong Availability Set","Phải có Load Balancer"],ans:1,exp:"Microsoft cam kết SLA 99.9% cho single VM chỉ khi dùng Premium SSD hoặc Ultra Disk. Standard HDD/SSD single VM không có SLA chính thức."},
+    {q:"Availability Set bảo vệ khỏi loại failure nào?",opts:["Toàn bộ Azure region sập","Rack/power failure (Fault Domain) và planned maintenance (Update Domain) trong cùng datacenter","Toàn bộ datacenter sập","Network backbone failure"],ans:1,exp:"Availability Set phân tán VMs qua Fault Domains (rack riêng) và Update Domains (maintenance window riêng). Không bảo vệ khỏi datacenter-wide outage."},
+    {q:"Bạn cần 99.99% SLA. Cần ít nhất bao nhiêu VMs và cấu hình nào?",opts:["1 VM lớn Premium","2 VMs trong Availability Set","2 VMs trong 2 Availability Zones khác nhau","3 VMs trong Availability Set"],ans:2,exp:"SLA 99.99% yêu cầu ít nhất 2 VMs trong 2 Availability Zones khác nhau. Availability Set chỉ đạt 99.95%."},
+    {q:"Data trên temporary disk (D: drive) bị mất khi nào?",opts:["Khi VM restart","Khi VM stop/deallocated, resize, hoặc hardware failure","Chỉ khi format","Không bao giờ mất"],ans:1,exp:"Temporary disk là local SSD gắn trực tiếp vào physical host. Data bị mất khi VM deallocated, resized, hoặc migrate sang host khác. Không dùng lưu data quan trọng."},
+    {q:"Azure Bastion giải quyết vấn đề gì?",opts:["Load balance RDP traffic","Cho phép RDP/SSH qua browser HTTPS 443 mà không cần public IP trên VM","Encrypt VM disk","Monitor VM performance"],ans:1,exp:"Azure Bastion là fully managed PaaS service. User kết nối qua Azure Portal bằng HTTPS, Bastion forward sang VM qua private IP. VM không cần public IP, không expose port 3389/22 ra internet."},
+    {q:"Workload nào phù hợp với Azure Spot VMs?",opts:["Production SQL Server","SAP HANA","Batch processing, CI/CD jobs, dev/test – interruptible workloads","Mission-critical web apps"],ans:2,exp:"Spot VMs dùng Azure excess capacity, giá giảm đến 90% nhưng có thể bị evict bất cứ lúc nào. Chỉ phù hợp với fault-tolerant, interruptible workloads."},
+    {q:"Proximity Placement Group dùng để làm gì?",opts:["Phân tán VMs qua nhiều regions","Đảm bảo VMs được đặt gần nhau vật lý trong cùng datacenter để giảm latency","Replicate VMs tự động","Group VMs cho billing"],ans:1,exp:"PPG đặt VMs trên cùng physical cluster/rack để minimize network latency. Dùng cho latency-sensitive workloads như HPC, tightly-coupled applications."},
+    {q:"Scale-in policy mặc định của VMSS là gì?",opts:["Xóa VM cũ nhất (OldestVM)","Xóa VM mới nhất (NewestVM)","Xóa VM ngẫu nhiên","User chọn VM nào bị xóa"],ans:1,exp:"Mặc định VMSS scale-in xóa NewestVM trước (VM được tạo gần nhất). Có thể đổi sang OldestVM hoặc custom policy. Azure cũng cân bằng qua AZs trước khi xóa."},
+    {q:"Disk type nào phù hợp nhất cho production SQL Server?",opts:["Standard HDD","Standard SSD","Premium SSD","Temporary disk"],ans:2,exp:"Premium SSD: single-digit millisecond latency, high IOPS/throughput, phù hợp production I/O-intensive workloads. Đạt SLA 99.9% cho single VM."},
+    {q:"JIT VM Access trong Microsoft Defender for Cloud làm gì?",opts:["Tự động backup VM hàng giờ","Lock NSG rules cho management ports, chỉ mở khi được request và tự đóng sau X giờ","Encrypt VM disk tự động","Monitor CPU của VM"],ans:1,exp:"JIT: NSG rules deny RDP/SSH mặc định. User request access → approve → NSG rule mở cho specific IP trong X giờ → tự động remove sau khi hết giờ. Giảm attack surface."}
+  ]
+},
+{
+  id:2, num:"13", title:"ARM Templates & Automation",
+  tag:"Infrastructure as Code",
+  knowledge:[
+    {icon:"📄",color:"rgba(99,102,241,.15)",title:"ARM Template Structure",points:[
+      "4 required properties: <code>type</code>, <code>apiVersion</code>, <code>name</code>, <code>properties</code>",
+      "<strong>Parameters</strong>: Giá trị thay đổi theo environment (size, names, regions)",
+      "<strong>Variables</strong>: Computed values reuse trong template",
+      "<strong>Outputs</strong>: Trả về values sau khi deploy (IP address, connection string)",
+      "<strong>dependsOn</strong>: Define deployment order giữa resources"
+    ]},
+    {icon:"🔷",color:"rgba(6,182,212,.15)",title:"Bicep vs ARM JSON",points:[
+      "Bicep là <strong>DSL đơn giản hơn</strong>, compile ra ARM JSON trước khi deploy",
+      "Bicep: ít code hơn, type safety, built-in modules, auto-complete",
+      "1:1 parity với ARM – bất cứ gì ARM làm, Bicep làm được",
+      "<strong>terraform</strong> là third-party IaC tool, không phải Microsoft native"
+    ]},
+    {icon:"⚙️",color:"rgba(245,158,11,.15)",title:"Deployment Modes",points:[
+      "<strong>Incremental (default)</strong>: Chỉ create/update resources trong template, không xóa resources khác",
+      "<strong>Complete</strong>: Xóa resources trong RG không có trong template – nguy hiểm, dùng cẩn thận",
+      "<code>what-if</code>: Preview changes trước khi deploy thật – không thực sự deploy",
+      "<strong>Template Specs</strong>: Lưu ARM templates như Azure resource với versioning và RBAC"
+    ]},
+    {icon:"📌",color:"rgba(16,185,129,.15)",title:"Custom Script Extension",points:[
+      "Chạy scripts (PowerShell, Bash) <strong>sau khi VM deploy</strong>",
+      "Dùng để: install software, configure settings, run post-deployment tasks",
+      "Script lưu trong Storage Account hoặc public URL",
+      "Chỉ chạy được <strong>một lần</strong> – để chạy lại phải xóa extension"
+    ]}
+  ],
+  questions:[
+    {q:"ARM template deployment mode 'Complete' làm gì khác so với 'Incremental'?",opts:["Complete nhanh hơn","Complete xóa resources trong RG không có trong template; Incremental chỉ create/update","Incremental xóa resources","Không có sự khác biệt"],ans:1,exp:"Complete mode: delete resources in RG not defined in template. Incremental (default): only create/update, không xóa existing resources. Dùng Complete cẩn thận – có thể xóa nhầm."},
+    {q:"what-if operation trong ARM deployment dùng để làm gì?",opts:["Deploy template","Preview changes sẽ xảy ra mà không thực sự deploy","Validate template syntax chỉ","Rollback deployment"],ans:1,exp:"'az deployment group what-if' show preview (create/modify/delete/no-change) mà không execute. Dùng để review impact trước khi deploy production."},
+    {q:"Bicep khác ARM JSON template như thế nào?",opts:["Bicep không thể deploy tất cả Azure resources","Bicep là DSL đơn giản hơn, compile ra ARM JSON; parity 1:1 với ARM","ARM JSON đơn giản hơn Bicep","Bicep chỉ cho Linux workloads"],ans:1,exp:"Bicep: concise syntax, type safety, modules, auto-complete trong VS Code. Compile sang ARM JSON trước khi deploy. Full parity với ARM – không có gì ARM làm được mà Bicep không làm được."},
+    {q:"4 required properties trong ARM template resource object là gì?",opts:["name, type, location, tags","type, apiVersion, name, properties","name, location, sku, kind","type, name, tags, dependsOn"],ans:1,exp:"Mỗi resource trong ARM template bắt buộc phải có: type (resource type), apiVersion (API version), name (resource name), properties (resource-specific configuration)."},
+    {q:"Template Specs trong Azure dùng để làm gì?",opts:["Validate ARM templates","Lưu trữ ARM templates như Azure resource với versioning và RBAC cho sharing","Backup ARM templates","Monitor template deployments"],ans:1,exp:"Template Specs: store ARM template as Azure resource (trong Resource Group), support versioning (v1.0, v2.0), share bằng RBAC (Template Spec Reader role), deploy trực tiếp từ Portal/CLI."},
+    {q:"Custom Script Extension trên Azure VM chạy khi nào?",opts:["Trước khi VM boot","Sau khi VM deploy, để install software hoặc configure settings","Mỗi lần VM restart","Theo schedule"],ans:1,exp:"Custom Script Extension chạy post-deployment. Tải script từ Storage Account hoặc URL, execute trên VM. Dùng cho bootstrap, install agents, configure apps sau khi VM được tạo."},
+    {q:"Bạn muốn deploy infrastructure identically cho 5 environments. Best approach?",opts:["Manual clicks cho mỗi environment","ARM/Bicep templates với parameter files riêng cho mỗi environment","Copy-paste configuration","Script PowerShell thủ công"],ans:1,exp:"IaC với parameter files: main template + dev.bicepparam, staging.bicepparam, prod.bicepparam. Deploy consistently, version-controlled trong Git, CI/CD pipeline tự động hóa."},
+    {q:"Điều nào là ĐÚNG về dependsOn trong ARM template?",opts:["dependsOn không cần thiết vì ARM tự detect","dependsOn định nghĩa explicit deployment order – resource B chỉ deploy sau khi resource A hoàn thành","dependsOn chỉ cho VMs","dependsOn làm chậm deployment"],ans:1,exp:"ARM deploy resources parallel để nhanh. dependsOn buộc sequential deployment khi một resource cần resource khác đã tồn tại (VD: VM cần NIC, NIC cần VNet)."},
+    {q:"ARM template parameter best practice cho sensitive values (passwords) là gì?",opts:["Hard-code trong template","Dùng secureString type và Key Vault parameter reference – không hard-code","Lưu trong plain text file","Email cho team"],ans:1,exp:"secureString parameter type: value không hiện trong deployment logs. Key Vault reference: lấy secret từ Key Vault tại deployment time. Không bao giờ hard-code passwords trong template hoặc parameter files."},
+    {q:"Bạn muốn share ARM template với team, họ có thể deploy nhưng không sửa template. Dùng gì?",opts:["Email file","Template Specs với Reader role cho team","Public GitHub repo","Azure DevOps","Template Specs với 'Template Spec Reader' role"],ans:4,exp:"Template Specs: store trong Azure, grant 'Template Spec Reader' role cho team (deploy được, không edit). Versioning cho phép rollback. Centralized management."}
+  ]
+},
+{
+  id:3, num:"14-15", title:"Manage Azure VM & Backups",
+  tag:"Management",
+  knowledge:[
+    {icon:"🔐",color:"rgba(99,102,241,.15)",title:"VM Disk Encryption",points:[
+      "<strong>SSE (Server-Side Encryption)</strong>: Mặc định, Azure encrypt tự động at rest",
+      "<strong>ADE (Azure Disk Encryption)</strong>: BitLocker (Windows) / dm-crypt (Linux) – encrypt ở OS level",
+      "<strong>Customer-managed keys</strong>: Dùng Disk Encryption Set + Key Vault CMK",
+      "ADE yêu cầu Key Vault để lưu BitLocker key / passphrase"
+    ]},
+    {icon:"💿",color:"rgba(6,182,212,.15)",title:"Azure Backup for VMs",points:[
+      "Backup VM vào <strong>Recovery Services Vault</strong>",
+      "<strong>Standard Policy</strong>: 1 backup/ngày",
+      "<strong>Enhanced Policy</strong>: Hourly backup (1,2,4,6,8,12h) – lower RPO",
+      "<strong>Soft delete</strong>: Giữ backup 14 ngày sau khi xóa – bảo vệ chống ransomware",
+      "<strong>Instant Restore</strong>: Restore từ snapshot (1-5 ngày) – nhanh hơn từ vault"
+    ]},
+    {icon:"📁",color:"rgba(245,158,11,.15)",title:"File & VM Recovery",points:[
+      "<strong>File Recovery</strong>: Mount recovery point như iSCSI disk, copy file cụ thể – không restore toàn bộ VM",
+      "<strong>Full VM Restore</strong>: Restore sang new VM hoặc replace existing",
+      "<strong>Cross-Region Restore</strong>: Restore sang secondary region – yêu cầu GRS vault",
+      "App-consistent backup: VSS (Windows) / pre-post scripts (Linux)"
+    ]}
+  ],
+  questions:[
+    {q:"Azure Disk Encryption (ADE) dùng technology gì để encrypt VM disk?",opts:["Azure proprietary encryption","BitLocker (Windows) hoặc dm-crypt (Linux) – encrypt ở OS level","SSE tự động","TPM only"],ans:1,exp:"ADE dùng OS-level encryption: BitLocker cho Windows VMs, dm-crypt cho Linux VMs. Keys lưu trong Azure Key Vault. Khác SSE là platform-level encryption do Azure quản lý."},
+    {q:"Soft delete cho VM backup bảo vệ điều gì?",opts:["Encrypt backup data","Giữ backup data 14 ngày sau khi xóa, ngăn xóa vĩnh viễn ngay – bảo vệ chống ransomware","Auto backup mỗi giờ","Compress backup"],ans:1,exp:"Soft delete: backup item bị delete → vào 'soft deleted' state 14 ngày. Trong 14 ngày có thể undelete. Sau 14 ngày mới hard-delete. Bảo vệ chống ransomware xóa backup và accidental deletion."},
+    {q:"Bạn muốn restore chỉ một file từ VM backup, không phải toàn bộ VM. Dùng tính năng gì?",opts:["Full VM restore","File Recovery – mount recovery point như disk, copy files cụ thể","Cross-Region Restore","Azure Site Recovery"],ans:1,exp:"File Recovery: download script từ Portal → chạy trên VM → script mount recovery point như iSCSI disk → browse và copy files cần thiết → unmount. Nhanh hơn full VM restore."},
+    {q:"Instant Restore trong Azure Backup hoạt động như thế nào?",opts:["Backup và restore đồng thời","Restore từ snapshot tier (1-5 ngày) mà không cần transfer data từ vault – rất nhanh","Restore trong 1 giây bất kể kích thước","Không có tính năng này"],ans:1,exp:"Instant Restore dùng snapshot tier (retained 1-5 ngày theo policy). Restore từ snapshot hoàn thành trong vài phút thay vì hàng giờ từ vault vì không cần download data."},
+    {q:"Cross-Region Restore yêu cầu gì?",opts:["Chỉ cần backup policy","GRS (Geo-Redundant) Recovery Services Vault","LRS vault","Availability Zones"],ans:1,exp:"Cross-Region Restore: restore Azure VM sang secondary paired region. Chỉ available với GRS vault (backup data được replicated sang secondary region). LRS vault không hỗ trợ CRR."},
+    {q:"RPO là gì và liên quan đến backup như thế nào?",opts:["Thời gian để restore service","Lượng data loss tối đa chấp nhận được – backup thường xuyên hơn = RPO thấp hơn","Số backup copies cần giữ","Chi phí recovery"],ans:1,exp:"RPO (Recovery Point Objective): bao nhiêu data loss là acceptable? Backup mỗi 4 giờ → RPO tối đa 4h. Enhanced policy với hourly backup → RPO thấp hơn. Lower RPO = tốn chi phí hơn."},
+    {q:"App-consistent backup cho Windows VM dùng gì?",opts:["Shutdown VM trước khi backup","VSS (Volume Shadow Copy Service) quiesce application trước snapshot","Manual intervention của DBA","Chỉ crash-consistent snapshot"],ans:1,exp:"VSS coordinator quiesce ứng dụng (flush buffers, commit transactions) trước khi snapshot. Kết quả: backup có thể restore trực tiếp mà không cần database recovery. Linux dùng pre/post scripts."},
+    {q:"Sự khác biệt giữa SSE và ADE là gì?",opts:["Không có sự khác biệt","SSE: platform-level Azure tự quản lý; ADE: OS-level encryption bằng BitLocker/dm-crypt với key trong Key Vault","ADE rẻ hơn","SSE yêu cầu Key Vault"],ans:1,exp:"SSE (always on): Azure encrypt data at rest tự động, transparent. ADE: additional OS-level encryption, keys in Key Vault, cho compliance requirements cần full stack encryption."},
+    {q:"Azure Backup policy mặc định cho VM backup frequency là gì?",opts:["Mỗi giờ","1 lần mỗi ngày (Standard policy)","Mỗi tuần","Real-time continuous"],ans:1,exp:"Standard backup policy: daily backup. Enhanced policy: hourly (1,2,4,6,8,12h). Standard giữ up to 9999 days với daily/weekly/monthly/yearly retention tiers."},
+    {q:"Recovery Services Vault dùng để backup những workload nào?",opts:["Chỉ Azure VMs","Azure VM, SQL in VM, SAP HANA in VM, Azure Files, on-premises với MARS/MABS agent","Chỉ databases","Chỉ on-premises"],ans:1,exp:"Recovery Services Vault là central service cho Azure Backup: Azure VMs, SQL Server in VM, SAP HANA in VM, Azure Files shares, on-premises Windows/Linux (MARS agent), on-premises workloads (MABS)."}
+  ]
+},
+{
+  id:4, num:"16", title:"Azure App Service",
+  tag:"PaaS",
+  knowledge:[
+    {icon:"🌐",color:"rgba(99,102,241,.15)",title:"App Service Plans & Tiers",points:[
+      "<strong>Free/Shared</strong>: Dev/test, shared infrastructure, không custom domain SSL",
+      "<strong>Basic</strong>: Custom domain, SSL – <strong>KHÔNG có deployment slots</strong>",
+      "<strong>Standard</strong>: 5 deployment slots, autoscale, VNet integration",
+      "<strong>Premium</strong>: 20 slots, better performance, private endpoints",
+      "<strong>Isolated</strong>: Dedicated VNet (ASE), maximum isolation"
+    ]},
+    {icon:"🔄",color:"rgba(6,182,212,.15)",title:"Deployment Slots",points:[
+      "Available từ <strong>Standard tier trở lên</strong> (không phải Basic!)",
+      "Swap là <strong>atomic operation</strong> – zero downtime deployment",
+      "App settings mặc định: <strong>SWAP</strong> (theo slot mới)",
+      "<strong>Sticky settings</strong> (slot settings): KHÔNG swap – giữ nguyên theo slot",
+      "Traffic routing %: test trên X% real traffic trước khi swap full"
+    ]},
+    {icon:"📈",color:"rgba(245,158,11,.15)",title:"Scaling",points:[
+      "<strong>Scale Up</strong>: Thay đổi App Service Plan tier (vertical)",
+      "<strong>Scale Out</strong>: Tăng số instances (horizontal)",
+      "<strong>Autoscale</strong>: Rule-based (CPU/memory/metrics) hoặc schedule-based",
+      "Consumption plan (Functions): serverless, pay-per-execution"
+    ]},
+    {icon:"🔗",color:"rgba(16,185,129,.15)",title:"Networking",points:[
+      "<strong>VNet Integration</strong>: Outbound traffic từ App Service vào VNet",
+      "<strong>Private Endpoint</strong>: Inbound traffic tới App Service qua private IP",
+      "<strong>Access Restrictions</strong>: IP whitelist, Service Tag (AzureFrontDoor.Backend)",
+      "<strong>App Service Environment (ASE)</strong>: Isolated tier, fully trong VNet"
+    ]}
+  ],
+  questions:[
+    {q:"Deployment Slots trong App Service available từ tier nào?",opts:["Free","Shared","Basic","Standard"],ans:3,exp:"Deployment Slots: Free(0), Shared(0), Basic(0), Standard(5 slots), Premium(20), Isolated(20). Basic không có deployment slots – đây là câu hỏi hay bị trick trong exam!"},
+    {q:"Khi swap deployment slots, điều gì xảy ra với 'slot settings' (sticky settings)?",opts:["Chúng được swap như các settings thông thường","Chúng không swap – giữ nguyên theo slot hiện tại","Chúng bị xóa","Chúng cần được set lại thủ công"],ans:1,exp:"Slot settings (đánh dấu 'deployment slot setting'): KHÔNG swap. Production slot giữ production connection string, staging giữ staging connection string. Regular settings: swap theo code."},
+    {q:"VNet Integration cho App Service cung cấp gì?",opts:["Inbound traffic từ VNet","Outbound traffic từ App Service vào VNet – không phải inbound","Cả inbound lẫn outbound","Replace NSG"],ans:1,exp:"VNet Integration: App Service có thể gửi OUTBOUND traffic vào VNet (truy cập databases, internal services trong VNet). Cho inbound private access: dùng Private Endpoint."},
+    {q:"Bạn muốn test feature mới trên 10% real users trước khi deploy full. Dùng tính năng gì?",opts:["Blue/Green manual switch","Traffic routing percentage trong Deployment Slots","A/B testing với Traffic Manager","Feature flags trong code"],ans:1,exp:"App Service Traffic Routing: set % traffic đến staging slot (10%) vs production (90%). Users sticky đến slot qua cookie. Gradual rollout, A/B testing mà không thay đổi code."},
+    {q:"App Service Environment (ASE) khác App Service thông thường như thế nào?",opts:["ASE rẻ hơn","ASE deploy vào dedicated instances trong customer's VNet – fully isolated, không shared infrastructure","ASE nhanh hơn","ASE chỉ cho Windows"],ans:1,exp:"ASE (Isolated tier): dedicated infrastructure chỉ cho tenant của bạn, trong VNet, không shared với khách hàng khác. Cho compliance requirements, high-security workloads, predictable performance."},
+    {q:"Health Check trong App Service làm gì?",opts:["Monitor CPU","Loại bỏ unhealthy instances khỏi load balancer và restart nếu không phục hồi sau 1 giờ","Tự scale khi unhealthy","Backup app"],ans:1,exp:"Health Check: ping endpoint mỗi 1 phút. Instance trả về non-200 liên tục bị removed từ LB rotation. Sau 1 giờ không phục hồi → restart hoặc replace instance tự động."},
+    {q:"App Service Managed Certificate (miễn phí) có hạn chế gì?",opts:["Expire sau 30 ngày","Không hỗ trợ naked apex domain (example.com), wildcard (*.example.com), không thể export","Chỉ cho Windows apps","Cần Premium tier"],ans:1,exp:"App Service Managed Certificate miễn phí, tự động renew, nhưng: không hỗ trợ apex domain (example.com), không wildcard, không export certificate. Chỉ cho subdomains như www.example.com."},
+    {q:"Điều gì xảy ra khi bạn delete App Service Plan?",opts:["Chỉ plan bị xóa, apps vẫn tồn tại","Tất cả apps trong plan cũng bị xóa","Apps được move sang Free plan","Apps được stop"],ans:1,exp:"App Service Plan là compute infrastructure. Xóa Plan → xóa tất cả apps (Web Apps, API Apps, Function Apps) chạy trong plan đó. Backup apps trước khi xóa plan."},
+    {q:"Run-from-package (WEBSITE_RUN_FROM_PACKAGE=1) có lợi ích gì?",opts:["Backup tự động","Atomic deployment, app chạy từ zip file read-only, faster startup, không partial deployment","Cheaper pricing","Enable deployment slots"],ans:1,exp:"Run-from-package: app mount zip file trực tiếp (read-only filesystem). Atomic swap khi deploy mới. Không partial deployment (file copy interrupted). Faster cold start vì không extract files."},
+    {q:"Bạn muốn App Service truy cập SQL Database trong private VNet. Cần gì?",opts:["Public endpoint cho SQL Database","VNet Integration (outbound từ App Service) + Private Endpoint cho SQL (inbound)","VPN Gateway","ExpressRoute"],ans:1,exp:"Combination: VNet Integration cho phép App Service outbound vào VNet. Private Endpoint cho SQL tạo private IP trong VNet. App Service → VNet Integration → Private Endpoint → SQL. Không qua internet."}
+  ]
+},
+{
+  id:5, num:"17-18", title:"AKS & Container Services",
+  tag:"Containers",
+  knowledge:[
+    {icon:"⎈",color:"rgba(99,102,241,.15)",title:"AKS (Azure Kubernetes Service)",points:[
+      "Managed Kubernetes – Azure quản lý control plane, bạn quản lý worker nodes",
+      "<strong>Node pools</strong>: System node pool (required) + user node pools",
+      "<strong>Cluster Autoscaler</strong>: Scale nodes khi pods pending (node-level)",
+      "<strong>HPA (Horizontal Pod Autoscaler)</strong>: Scale pods dựa trên metrics (pod-level)",
+      "AKS + ACR: Attach ACR bằng <strong>Managed Identity</strong> (AcrPull role), không cần credentials"
+    ]},
+    {icon:"📦",color:"rgba(6,182,212,.15)",title:"Azure Container Instances (ACI)",points:[
+      "Serverless containers – không cần manage cluster",
+      "Pay-per-second, start trong vài giây",
+      "<strong>Container Groups</strong>: Multiple containers trên cùng host, share network/storage (như K8s Pod)",
+      "Restart policies: Always, OnFailure, Never",
+      "Dùng cho: simple/ephemeral tasks, không phải production orchestration"
+    ]},
+    {icon:"🗄️",color:"rgba(245,158,11,.15)",title:"Azure Container Registry (ACR)",points:[
+      "Private OCI-compliant container registry",
+      "Lưu Docker images, Helm charts",
+      "<strong>ACR Tasks</strong>: Build images trên cloud khi git commit hoặc base image update",
+      "Tiers: Basic, Standard, Premium (geo-replication, private link)",
+      "Integrate với AKS, App Service, ACI"
+    ]},
+    {icon:"🔒",color:"rgba(16,185,129,.15)",title:"AKS Security",points:[
+      "<strong>RBAC</strong>: Azure RBAC cho cluster + Kubernetes RBAC cho workloads",
+      "<strong>Network Policy</strong>: Control traffic giữa pods (Calico hoặc Azure Network Policy)",
+      "<strong>Private Cluster</strong>: API server accessible chỉ qua private IP",
+      "<strong>Managed Identity</strong>: Kubelet identity pull images từ ACR, access Key Vault"
+    ]}
+  ],
+  questions:[
+    {q:"Sự khác biệt chính giữa ACI và AKS là gì?",opts:["ACI đắt hơn","ACI: serverless cho simple/ephemeral containers; AKS: production orchestration với Kubernetes cho microservices","AKS không support Windows","Không có sự khác biệt"],ans:1,exp:"ACI: run containers ngay, serverless, pay-per-second, cho simple use cases. AKS: managed Kubernetes, production-grade, rolling updates, autoscaling, service mesh, complex orchestration."},
+    {q:"Cluster Autoscaler và HPA trong AKS khác nhau như thế nào?",opts:["Chúng giống nhau","Cluster Autoscaler: scale nodes khi pods pending; HPA: scale pod replicas dựa trên metrics","HPA scale nodes","Cluster Autoscaler scale pods"],ans:1,exp:"Horizontal Pod Autoscaler (HPA): scale pod count dựa trên CPU/memory/custom metrics. Cluster Autoscaler: scale node count khi pods không schedule được vì thiếu resources. Combine cả hai cho full elasticity."},
+    {q:"Cách tốt nhất để AKS pull images từ ACR mà không cần store credentials?",opts:["Username/password trong Kubernetes secret","Attach ACR tới AKS cluster (Managed Identity AcrPull role) – zero credentials","Admin account của ACR","Service Principal secret trong code"],ans:1,exp:"Attach ACR to AKS: Azure tạo role assignment AcrPull cho kubelet managed identity. AKS tự authenticate với ACR bằng managed identity, không store credentials ở đâu cả."},
+    {q:"Container Group trong ACI tương đương khái niệm gì trong Kubernetes?",opts:["Deployment","Service","Pod – multiple containers share network namespace và storage volumes","Node"],ans:2,exp:"ACI Container Group = K8s Pod concept: containers trong group chạy trên cùng host, share IP và ports, có thể share Azure File volumes. Tương tự sidecar pattern trong Kubernetes."},
+    {q:"AKS Availability Zones – cần cấu hình gì khi tạo cluster?",opts:["AKS tự động phân tán qua AZs","Specify availabilityZones khi tạo node pool (1,2,3)","Enable Premium SSD","Dùng Azure CNI network plugin"],ans:1,exp:"Zone-redundant AKS: khi create cluster/node pool, specify availability zones [1,2,3]. AKS phân tán nodes qua zones. Kết hợp zone-redundant Standard LB và zone-redundant disks cho full AZ protection."},
+    {q:"ACR Tasks dùng để làm gì?",opts:["Monitor container health","Tự động build Docker images trên cloud khi có git commit hoặc base image update","Backup images","Deploy containers lên AKS"],ans:1,exp:"ACR Tasks: build images trên cloud (không cần Docker local), trigger bởi source code commits (github/devops integration) hoặc khi base image cập nhật. Multi-step tasks cho complex build pipelines."},
+    {q:"Bạn muốn force tất cả AKS pod outbound traffic qua Azure Firewall. Cần gì?",opts:["Network Policy đủ rồi","UDR (route table) trên AKS subnet 0.0.0.0/0 → Azure Firewall + Firewall application rules cho required FQDNs","NSG đủ rồi","Chỉ cần Azure Firewall"],ans:1,exp:"Force tunnel AKS: UDR trên AKS subnet route 0.0.0.0/0 → Azure Firewall private IP. Firewall application rules allow AKS required FQDNs (*.hcp.*.azmk8s.io, mcr.microsoft.com, etc.) + app FQDNs."},
+    {q:"ACI Restart Policy 'OnFailure' nghĩa là gì?",opts:["Luôn restart","Restart chỉ khi container exit với non-zero exit code (failure)","Không bao giờ restart","Restart theo schedule"],ans:1,exp:"OnFailure: restart container khi exit code != 0 (failure). 'Always' (default): luôn restart. 'Never': không restart – dùng cho batch jobs chạy một lần. Choose based on workload type."},
+    {q:"Private AKS cluster nghĩa là gì?",opts:["VMs không có public IP","Kubernetes API server chỉ accessible qua private IP (trong VNet hoặc qua peering/private endpoint)","Cluster không có internet access","Images lưu trong private registry"],ans:1,exp:"Private cluster: API server endpoint là private IP trong VNet. kubectl và automation tools cần network access đến VNet (từ VPN, ExpressRoute, hoặc jumpbox trong VNet). Không expose API server ra internet."},
+    {q:"Workload nào phù hợp nhất với ACI (không cần AKS)?",opts:["Production e-commerce với 100+ microservices","Chạy nightly batch job 30 phút – ephemeral, single container","Always-on API service","Multi-container app phức tạp"],ans:1,exp:"ACI phù hợp: ephemeral, simple, không cần orchestration – nightly jobs, CI/CD tasks, event-driven processing, quick testing. AKS cho: production microservices, long-running, complex orchestration, HA requirements."}
+  ]
+},
+{
+  id:6, num:"19-20", title:"Virtual Networking",
+  tag:"Networking",
+  knowledge:[
+    {icon:"🌐",color:"rgba(99,102,241,.15)",title:"VNet Fundamentals",points:[
+      "VNet address spaces <strong>không được overlap</strong> khi peering",
+      "<strong>5 IPs reserved</strong> mỗi subnet: .0 (network), .1 (gateway), .2 (DNS), .3 (DNS), .255 (broadcast)",
+      "Subnets đặc biệt: <code>AzureFirewallSubnet</code> (bắt buộc /26+), <code>AzureBastionSubnet</code>, <code>GatewaySubnet</code>",
+      "<strong>GatewaySubnet</strong>: Không nên gán NSG – có thể break VPN/ExpressRoute"
+    ]},
+    {icon:"🛡️",color:"rgba(6,182,212,.15)",title:"NSG Rules",points:[
+      "Priority <strong>100-4096</strong>: số càng nhỏ = ưu tiên cao hơn",
+      "NSG xử lý: match rule đầu tiên → stop processing",
+      "Default rules: AllowVnetInBound (65000), AllowAzureLBInBound (65001), DenyAllInBound (65500)",
+      "NSG có thể gán cho <strong>subnet VÀ NIC</strong> – cả hai được evaluate",
+      "<strong>Service Tags</strong>: Nhóm IP của Azure services (Storage, AzureAD, Internet...)"
+    ]},
+    {icon:"🔗",color:"rgba(245,158,11,.15)",title:"VNet Peering",points:[
+      "Traffic đi qua <strong>Azure backbone</strong> – không qua internet",
+      "Address spaces <strong>không được overlap</strong>",
+      "Peering là <strong>bidirectional</strong> – không thể one-way",
+      "<strong>Gateway Transit</strong>: Spoke dùng Hub's VPN/ExpressRoute Gateway",
+      "Peering không transitive – Spoke A và B không communicate qua Hub trừ khi configure UDR"
+    ]},
+    {icon:"📍",color:"rgba(16,185,129,.15)",title:"Service vs Private Endpoint",points:[
+      "<strong>Service Endpoint</strong>: Route qua Azure backbone, Azure service vẫn có public IP",
+      "<strong>Private Endpoint</strong>: Tạo NIC với private IP trong VNet – service accessible qua private IP",
+      "Private Endpoint an toàn hơn – có thể disable public endpoint hoàn toàn",
+      "Private Endpoint cần <strong>DNS configuration</strong> (Private DNS Zone)"
+    ]}
+  ],
+  questions:[
+    {q:"NSG rule priority 100 và 200 cùng match traffic. Rule nào được apply?",opts:["Priority 200 – số lớn hơn","Priority 100 – số nhỏ hơn = ưu tiên cao hơn","Rule Allow luôn thắng Deny","Rule mới nhất"],ans:1,exp:"NSG priority: lower number = higher priority. Rule priority 100 được evaluate trước 200. NSG dừng processing sau khi match rule đầu tiên. Range 100-4096 cho user rules."},
+    {q:"Bạn không thể tạo VNet Peering giữa hai VNets vì lỗi. Nguyên nhân phổ biến nhất?",opts:["VNets ở different regions","Address spaces của hai VNets overlap","Phải có VPN Gateway","NSG block peering"],ans:1,exp:"VNet Peering requirement: address spaces không được overlap. Nếu VNet A (10.0.0.0/16) và VNet B (10.0.1.0/24) overlap → peering fail. Plan address spaces cẩn thận trước khi peering."},
+    {q:"Service Endpoint khác Private Endpoint như thế nào?",opts:["Hoàn toàn giống nhau","Service Endpoint: traffic qua Azure backbone nhưng Azure service vẫn có public IP; Private Endpoint: tạo IP riêng trong VNet","Private Endpoint rẻ hơn","Service Endpoint an toàn hơn"],ans:1,exp:"Service Endpoint optimize routing qua backbone nhưng destination vẫn là public IP của service. Private Endpoint tạo NIC với private IP trong VNet – service accessible only via that private IP."},
+    {q:"Subnet nào KHÔNG nên gán NSG trực tiếp?",opts:["Subnet thông thường","GatewaySubnet – có thể làm break VPN Gateway và ExpressRoute","AzureFirewallSubnet","ApplicationSubnet"],ans:1,exp:"GatewaySubnet: Microsoft khuyến cáo không gán NSG vì có thể block traffic cần thiết cho VPN Gateway và ExpressRoute operations, gây mất kết nối."},
+    {q:"Gateway Transit trong VNet Peering cho phép gì?",opts:["Share NSGs giữa VNets","Spoke VNet dùng Hub's VPN/ExpressRoute Gateway để kết nối on-premises","Tự động route traffic","Replicate data"],ans:1,exp:"Gateway Transit: Hub enable 'Allow gateway transit', Spoke enable 'Use remote gateways'. Spoke VMs dùng Hub's VPN Gateway để kết nối on-premises, tiết kiệm chi phí không cần mỗi spoke có gateway riêng."},
+    {q:"Default NSG rule nào cho phép traffic giữa VMs trong cùng VNet?",opts:["Không có rule mặc định nào","AllowVnetInBound (priority 65000)","AllowInternetInBound","AllowAzureLoadBalancerInBound"],ans:1,exp:"Default rule AllowVnetInBound (65000): allow tất cả inbound traffic từ VirtualNetwork service tag. Cho phép VMs trong cùng VNet (và peered VNets) communicate mặc định."},
+    {q:"Bạn cần subnet chứa Azure Firewall. Subnet phải có tên gì?",opts:["FirewallSubnet","AzureFirewallSubnet (bắt buộc) với size tối thiểu /26","NetworkSecuritySubnet","AzureFirewall"],ans:1,exp:"Azure Firewall yêu cầu subnet tên chính xác 'AzureFirewallSubnet', minimum /26 (64 IPs). Hard requirement – tên khác sẽ fail deployment. Không attach NSG vào AzureFirewallSubnet."},
+    {q:"Application Security Group (ASG) dùng để làm gì?",opts:["Thay thế NSG","Nhóm VMs theo role (web, app, db) để dùng làm source/destination trong NSG rules thay vì IP cụ thể","Encrypt traffic giữa VMs","Load balance giữa VMs"],ans:1,exp:"ASG: group VMs theo function (web-servers, db-servers). NSG rules dùng ASG làm source/destination thay vì hardcode IP addresses. Khi scale, thêm VM vào ASG – không cần update NSG rules."},
+    {q:"Private Endpoint cần gì để DNS resolution hoạt động đúng?",opts:["Không cần DNS config thêm","Private DNS Zone (e.g. privatelink.blob.core.windows.net) link với VNet để resolve FQDN → private IP","Phải có custom DNS server","Chỉ cần hosts file"],ans:1,exp:"Private DNS Zone: tạo zone cho service (e.g. privatelink.blob.core.windows.net) → link VNet → Azure tự tạo A record (storage-name → private IP). VMs resolve → private IP. External clients → public IP unchanged."},
+    {q:"IP Forwarding trên VM NIC cần enable khi nào?",opts:["Luôn enable mặc định","Khi VM act như NVA/router – nhận và forward packets với destination IP khác NIC's own IP","Chỉ cho Windows VMs","Khi dùng Load Balancer"],ans:1,exp:"Mặc định Azure drop packets với destination IP khác NIC's assigned IP. Enable IP Forwarding trên NIC để VM nhận và route packets → NVA use case. Cũng cần enable IP forwarding trong OS."}
+  ]
+},
+{
+  id:7, num:"21", title:"DNS & Name Resolution",
+  tag:"Networking",
+  knowledge:[
+    {icon:"🔍",color:"rgba(99,102,241,.15)",title:"Azure DNS",points:[
+      "<strong>Public DNS Zone</strong>: Host DNS records cho internet-facing domains",
+      "<strong>Private DNS Zone</strong>: Name resolution trong VNet – không exposed ra internet",
+      "<strong>Alias Record</strong>: Point đến Azure resource, auto-update khi IP thay đổi",
+      "<strong>A Record</strong>: Static IP – phải manual update khi IP đổi",
+      "Delegate domain về Azure DNS: update NS records tại domain registrar"
+    ]},
+    {icon:"🔗",color:"rgba(6,182,212,.15)",title:"Private DNS Zone",points:[
+      "Cần <strong>VNet Link</strong> để VMs trong VNet resolve private zone",
+      "<strong>Auto-registration</strong>: VMs tự tạo A và PTR records khi có IP",
+      "Max 10 VNets cho auto-registration, 1000 VNets cho resolution per zone",
+      "<strong>Azure DNS Private Resolver</strong>: Resolve private zones từ on-premises"
+    ]}
+  ],
+  questions:[
+    {q:"Alias Record khác A Record như thế nào?",opts:["Không khác gì","Alias: tự cập nhật khi Azure resource IP thay đổi; A Record: static IP, phải manual update","A Record an toàn hơn","Alias chỉ cho IPv6"],ans:1,exp:"Alias Record point đến Azure resource (Public IP, Traffic Manager, Front Door). Nếu resource IP thay đổi, DNS tự cập nhật. A Record hardcode IP – thay đổi IP phải update DNS record thủ công."},
+    {q:"Private DNS Zone cần gì để VMs resolve tên?",opts:["Không cần gì thêm","VNet Link giữa Private DNS Zone và VNet","Public DNS Zone","Custom DNS server"],ans:1,exp:"Private DNS Zone phải có VNet Link với VNet. Không có Link → VMs trong VNet không resolve được records trong private zone. Link cũng có option auto-registration để VMs tự tạo records."},
+    {q:"Bạn muốn VMs tự động tạo DNS records khi được allocated IP. Cần gì?",opts:["Manual tạo records","Enable auto-registration trong VNet Link của Private DNS Zone","Dùng Public DNS Zone","Azure DNS Private Resolver"],ans:1,exp:"Auto-registration trong VNet Link: VM được created/IP assigned → tự tạo A record (hostname → IP) và PTR record (IP → hostname) trong Private DNS Zone. Tự xóa khi VM deallocated."},
+    {q:"Để delegate domain 'contoso.com' về Azure DNS, cần làm gì?",opts:["Tạo A record cho www trước","Tạo Public DNS Zone 'contoso.com' → lấy 4 name servers → update NS records tại domain registrar","Tạo Private DNS Zone","Enable DNSSEC"],ans:1,exp:"Steps: Create Public DNS Zone trong Azure (tên = domain) → Azure cấp 4 NS records → update NS records tại registrar (GoDaddy, Namecheap...) để delegate về Azure DNS. Propagate sau 24-48h."},
+    {q:"Azure DNS Private Resolver dùng để làm gì?",opts:["Thay thế Azure DNS","Resolve Azure Private DNS Zones từ on-premises và forward DNS queries giữa on-premises và Azure – thay thế custom DNS forwarder VMs","Block malicious DNS","Monitor DNS queries"],ans:1,exp:"Private Resolver: inbound endpoint cho on-prem → resolve Azure private zones; outbound endpoint cho Azure → forward đến on-prem DNS. Fully managed, replaces custom DNS forwarder VMs trong VNet."},
+    {q:"Điều nào là đúng về Azure Public DNS Zone và domain ownership?",opts:["Azure verify domain ownership tự động","Azure KHÔNG verify – bạn phải tự update NS records tại registrar; bất kỳ ai cũng có thể tạo zone với domain name bất kỳ","Cần prove ownership trước khi tạo","Chỉ Microsoft partner tạo được"],ans:1,exp:"Azure DNS không verify ownership. Bạn tạo zone với domain name → lấy NS records → update tại registrar để traffic DNS đi qua Azure. Không verify = bạn chịu trách nhiệm delegate đúng."},
+    {q:"Private DNS Zone hỗ trợ tối đa bao nhiêu VNets với auto-registration?",opts:["1","10","100","Không giới hạn"],ans:1,exp:"Private DNS Zone: max 10 VNets với auto-registration enabled. Max 1000 VNets với resolution only (không auto-registration). Nếu cần nhiều hơn 10 VNets auto-register → cần multiple zones hoặc custom DNS."},
+    {q:"Bạn có Traffic Manager profile. Muốn apex domain (contoso.com) trỏ vào Traffic Manager. Dùng record type nào?",opts:["A Record","CNAME Record","Alias Record trỏ đến Traffic Manager profile","MX Record"],ans:2,exp:"Apex domain (naked domain như contoso.com) không thể dùng CNAME (DNS standard). Dùng Alias Record: trỏ đến Traffic Manager DNS name. Azure Alias tự resolve Traffic Manager IP, hoạt động ở apex zone."},
+    {q:"DNS TTL (Time To Live) ảnh hưởng gì?",opts:["Security của DNS","Thời gian DNS resolver cache record trước khi query lại – TTL thấp = changes propagate nhanh hơn nhưng nhiều DNS queries hơn","Availability của DNS","Giá của DNS records"],ans:1,exp:"TTL: bao lâu DNS resolvers cache record (giây). Trước khi migrate: giảm TTL (60-300s) để changes propagate nhanh. Sau migrate: tăng TTL (3600+) để giảm DNS query load."},
+    {q:"Conditional Forwarder trong on-premises DNS cần để làm gì với Azure Private DNS?",opts:["Không cần","Forward DNS queries cho Azure private domain (e.g. privatelink.blob.core.windows.net) từ on-premises đến Azure DNS Private Resolver inbound endpoint","Block Azure DNS","Backup DNS"],ans:1,exp:"Hybrid DNS: on-prem machines cần resolve Azure private endpoints. Configure conditional forwarder trên on-prem DNS: domain 'privatelink.blob.core.windows.net' → forward đến Azure DNS Private Resolver inbound IP (10.x.x.x). Resolver return private IP."}
+  ]
+},
+{
+  id:8, num:"22", title:"NSG & Network Security",
+  tag:"Security",
+  knowledge:[
+    {icon:"🛡️",color:"rgba(99,102,241,.15)",title:"NSG Deep Dive",points:[
+      "NSG có thể gán cho <strong>subnet VÀ/HOẶC NIC</strong>",
+      "Nếu cả hai có NSG: <strong>cả hai đều được evaluate</strong> (subnet NSG trước, rồi NIC NSG)",
+      "<strong>Flow logs</strong>: Ghi allow/deny decisions (5-tuple) vào Storage Account",
+      "<strong>Traffic Analytics</strong>: Phân tích NSG flow logs trong Log Analytics",
+      "Effective security rules: xem tổng hợp rules áp dụng lên một NIC"
+    ]},
+    {icon:"🌐",color:"rgba(6,182,212,.15)",title:"Azure Firewall",points:[
+      "Stateful, fully managed firewall – Layer 4 và 7",
+      "<strong>Standard</strong>: FQDN filtering, threat intelligence, NAT rules",
+      "<strong>Premium</strong>: IDPS, TLS inspection, URL categories, web filtering",
+      "Deploy trong <strong>AzureFirewallSubnet</strong> (/26 minimum)",
+      "Kết hợp với UDR để force traffic qua Firewall"
+    ]}
+  ],
+  questions:[
+    {q:"VM có NSG trên subnet VÀ NSG trên NIC. Traffic inbound được xử lý như thế nào?",opts:["Chỉ subnet NSG apply","Chỉ NIC NSG apply","Cả hai NSG được evaluate – subnet NSG trước, rồi NIC NSG","Random chọn một"],ans:2,exp:"Inbound: subnet NSG evaluate trước, sau đó NIC NSG. Outbound: NIC NSG trước, subnet NSG sau. Packet phải pass cả hai NSGs. 'Effective security rules' blade hiển thị combined rules."},
+    {q:"NSG Flow Logs lưu data ở đâu?",opts:["Log Analytics workspace trực tiếp","Phải lưu trong Azure Storage Account (bắt buộc), optional forward sang Log Analytics qua Traffic Analytics","Key Vault","Event Hub only"],ans:1,exp:"NSG Flow Logs: Storage Account là bắt buộc (raw logs). Traffic Analytics: thêm log analytics workspace để phân tích, visualize (geographic map, top talkers, open ports). Cần cả hai để có full analytics."},
+    {q:"'Effective security rules' trong Azure Portal cho biết gì?",opts:["Chỉ NSG rules bạn tạo","Tổng hợp tất cả rules áp dụng lên một NIC từ cả subnet NSG và NIC NSG","Performance của NSG","Cost của NSG"],ans:1,exp:"Effective Security Rules: xem combined view của tất cả inbound và outbound rules từ subnet NSG + NIC NSG + default rules. Hiển thị priority thứ tự và allow/deny decision. Dùng để troubleshoot."},
+    {q:"Azure Firewall Premium thêm tính năng gì so với Standard?",opts:["Không thêm gì","IDPS (Intrusion Detection/Prevention), TLS inspection, URL category filtering","Standard mạnh hơn","Premium chỉ cho ExpressRoute"],ans:1,exp:"Premium: IDPS (58,000+ signatures detect/block intrusions), TLS termination (decrypt inspect re-encrypt), URL category filtering (block gambling, social media), Web category filtering. Certified PCI-DSS, HIPAA."},
+    {q:"Service Tag 'AzureLoadBalancer' trong NSG dùng để làm gì?",opts:["Block Load Balancer traffic","Allow health probe traffic từ Azure Load Balancer (168.63.129.16) – cần thiết cho LB health probes","Monitor Load Balancer","Replace Load Balancer rules"],ans:1,exp:"Default NSG rule AllowAzureLoadBalancerInBound (65001) dùng service tag này. LB health probes đến từ IP 168.63.129.16 (virtual IP). Nếu block tag này → LB mark instances unhealthy → no traffic sent."},
+    {q:"Bạn muốn chặn internet nhưng cho phép Azure Monitor Agent gửi data. Dùng gì trong NSG?",opts:["Hardcode Azure Monitor IPs","Service Tag 'AzureMonitor' cho outbound rule","Block tất cả outbound","VPN"],ans:1,exp:"Service Tags được Microsoft maintain và cập nhật. 'AzureMonitor' service tag = tất cả Azure Monitor IPs. Dùng trong NSG outbound rule allow destination=AzureMonitor thay vì hardcode IPs thường xuyên thay đổi."},
+    {q:"Network Watcher IP Flow Verify dùng để làm gì?",opts:["Monitor bandwidth","Kiểm tra xem traffic với specific src/dst IP, port, protocol có được allow hay deny bởi NSG không – troubleshoot NSG","Create NSG rules","Analyze costs"],ans:1,exp:"IP Flow Verify: input source IP, destination IP, port, protocol, direction → trả về allow/deny và rule name gây ra decision. Nhanh nhất để troubleshoot 'why is this traffic blocked?'"},
+    {q:"Azure Firewall và NSG nên dùng cùng nhau không?",opts:["Không, chọn một trong hai","Có – defense in depth: NSG (subnet/NIC level L3-4) + Azure Firewall (centralized L4-7, FQDN, IDPS)","Azure Firewall thay thế hoàn toàn NSG","NSG thay thế Azure Firewall"],ans:1,exp:"Defense in depth: NSG cho granular subnet/NIC-level control (fast, cheap). Azure Firewall cho centralized policy, FQDN filtering, threat intelligence, IDPS (Premium). Complementary – không exclusive."},
+    {q:"Augmented NSG security rules (multiple sources/destinations) cho phép gì?",opts:["Không có tính năng này","Combine multiple IP ranges hoặc service tags trong một rule thay vì tạo nhiều rules riêng","Tạo rules nhanh hơn","Duplicate rules"],ans:1,exp:"Augmented rules (preview/GA): một NSG rule có thể list multiple source/destination IP ranges, ports, service tags. Giảm số rules cần tạo, đơn giản hóa management, tránh vượt rule limits."},
+    {q:"Điều nào là đúng về default inbound NSG rule 'DenyAllInBound'?",opts:["Có thể xóa rule này","Priority 65500 – chỉ apply nếu không có rule nào match trước; không thể xóa, chỉ override bằng rule có priority thấp hơn","Tất cả traffic bị block mặc định kể cả VNet","Block chỉ internet traffic"],ans:1,exp:"DenyAllInBound (65500): implicit deny all. Không thể xóa default rules. Override bằng cách tạo Allow rule với priority < 65500 (e.g., Allow HTTPS from Internet priority 200). Rules 65000-65500 reserved cho defaults."}
+  ]
+},
+{
+  id:9, num:"23", title:"Load Balancing",
+  tag:"Networking",
+  knowledge:[
+    {icon:"⚖️",color:"rgba(99,102,241,.15)",title:"Azure Load Balancer (ALB)",points:[
+      "Layer 4 (TCP/UDP) – không inspect HTTP content",
+      "<strong>Public</strong>: Internet-facing; <strong>Internal</strong>: Private IP, intra-VNet",
+      "<strong>Standard SKU</strong>: AZ-redundant, HTTPS probes, 1000 backends, SLA; <strong>Basic</strong>: deprecated",
+      "Health probe: interval 5s, 2 failures → unhealthy → removed from rotation",
+      "Outbound rules: NAT cho outbound internet traffic từ backend VMs"
+    ]},
+    {icon:"🌐",color:"rgba(6,182,212,.15)",title:"Application Gateway",points:[
+      "Layer 7 (HTTP/HTTPS) – URL routing, SSL termination, WAF, session affinity",
+      "<strong>v2 (Standard_v2/WAF_v2)</strong>: Autoscaling, AZ-redundant, Key Vault certs",
+      "<strong>URL path routing</strong>: /images → pool A, /api → pool B",
+      "<strong>Cookie-based affinity</strong>: Cookie tên 'ApplicationGatewayAffinity'",
+      "WAF bảo vệ OWASP Top 10 (SQL injection, XSS...)"
+    ]},
+    {icon:"🗺️",color:"rgba(245,158,11,.15)",title:"Traffic Manager",points:[
+      "Global DNS-based routing – không proxy traffic, chỉ DNS response",
+      "Routing methods: <strong>Priority</strong>, <strong>Weighted</strong>, <strong>Performance</strong>, <strong>Geographic</strong>, Multivalue",
+      "Health checks: HTTP, HTTPS, TCP – <strong>không hỗ trợ ICMP/ping</strong>",
+      "Failover: Primary down → 100% traffic sang secondary (Priority routing)"
+    ]},
+    {icon:"🚀",color:"rgba(16,185,129,.15)",title:"Azure Front Door",points:[
+      "Global L7 load balancer + CDN + WAF + intelligent routing",
+      "Anycast network – users connect đến nearest POP",
+      "<strong>Premium</strong>: Private Link origins, managed WAF rules, bot protection",
+      "Combine với App Service: restrict via service tag 'AzureFrontDoor.Backend'"
+    ]}
+  ],
+  questions:[
+    {q:"Azure Load Balancer hoạt động ở OSI layer nào?",opts:["Layer 3","Layer 4 (TCP/UDP)","Layer 7 (HTTP)","Layer 2"],ans:1,exp:"ALB là Layer 4 – forward TCP/UDP traffic dựa trên IP:port. Không inspect HTTP headers, paths, cookies. Application Gateway là Layer 7 – hiểu HTTP/HTTPS content."},
+    {q:"Bạn cần route /api/* đến server group A và /images/* đến group B. Dùng gì?",opts:["Azure Load Balancer","Traffic Manager","Application Gateway với URL path-based routing","Azure Firewall"],ans:2,exp:"Application Gateway L7 routing: tạo path rules (routing rules) để route theo URL path đến backend pools khác nhau. ALB không inspect HTTP paths. Traffic Manager là DNS-based, không route by path."},
+    {q:"Traffic Manager routing method nào gửi user đến endpoint có latency thấp nhất?",opts:["Priority","Weighted","Performance","Geographic"],ans:2,exp:"Performance routing: gửi traffic đến Azure endpoint với lowest DNS query latency từ user's location. Dựa trên Internet latency table, không phải actual RTT testing real-time."},
+    {q:"Traffic Manager KHÔNG hỗ trợ health probe protocol nào?",opts:["HTTP","HTTPS","TCP","ICMP/ping"],ans:3,exp:"Traffic Manager probes: HTTP, HTTPS, TCP. Không hỗ trợ ICMP/ping. HTTP/HTTPS probes check specific path và expected status code. TCP probes check port connectivity only."},
+    {q:"Khi nào nên dùng Internal Load Balancer thay vì Public?",opts:["Internal luôn rẻ hơn","Load balance traffic giữa backend tiers trong VNet – không accessible từ internet (e.g., app servers behind web tier)","Internal nhanh hơn","Windows VMs only"],ans:1,exp:"Internal LB frontend IP là private IP trong VNet. Dùng cho: multi-tier apps (web tier → internal LB → app tier), microservices communication, private services không cần internet access."},
+    {q:"Application Gateway v2 khác v1 như thế nào?",opts:["Không khác gì","v2: AZ-redundant, autoscaling, static VIP, Key Vault cert integration, faster; v1: legacy, deprecated","v1 có nhiều tính năng hơn","v2 chỉ cho WAF"],ans:1,exp:"App Gateway v2 (Standard_v2/WAF_v2): zone-redundant, autoscale (0 to N instances), static public IP, Key Vault cert auto-rotation, header rewrite, faster provisioning. v1 deprecated – migrate sang v2."},
+    {q:"Session affinity (sticky sessions) trong Application Gateway dùng cookie gì?",opts:["JSESSIONID","ApplicationGatewayAffinity","ASP.NET_SessionId","PHPSESSID"],ans:1,exp:"App Gateway tạo cookie 'ApplicationGatewayAffinity' (tên có thể customize) trong response đầu tiên. Subsequent requests từ client với cookie này được route đến cùng backend instance."},
+    {q:"Bạn muốn App Service chỉ nhận traffic từ Azure Front Door của bạn (không phải Front Door khác). Cần gì?",opts:["Chỉ cần service tag AzureFrontDoor.Backend trong Access Restrictions","Service tag AzureFrontDoor.Backend + validate X-Azure-FDID header trong app code","Azure Firewall rule","Traffic Manager"],ans:1,exp:"Defense: (1) Access Restriction: allow source 'AzureFrontDoor.Backend' service tag (block direct access). (2) Validate X-Azure-FDID header = YOUR Front Door profile ID. Prevent traffic via OTHER tenants' Front Door instances."},
+    {q:"Azure Front Door Premium thêm gì so với Standard?",opts:["Không thêm gì","WAF managed rules (OWASP CRS), Private Link origins (private backends), bot protection, security reports","Standard có nhiều edge locations hơn","Premium rẻ hơn"],ans:1,exp:"Front Door Premium: managed WAF rules (no need to configure OWASP CRS manually), Private Link support (origin servers không cần public IP), Azure-managed bot protection, enhanced security analytics."},
+    {q:"Geographic routing trong Traffic Manager dùng cho mục đích gì?",opts:["Tối ưu performance","Data sovereignty/residency – EU users chỉ route đến EU endpoints (GDPR compliance)","Increase availability","A/B testing"],ans:1,exp:"Geographic routing: hard map geographic regions → specific endpoints. EU users → EU only, Asia users → Asia only. Không failover sang region khác nếu endpoint down. Dùng nested profile cho resilience."}
+  ]
+},
+{
+  id:10, num:"24", title:"Network Monitoring & Troubleshooting",
+  tag:"Monitoring",
+  knowledge:[
+    {icon:"🔍",color:"rgba(99,102,241,.15)",title:"Network Watcher Tools",points:[
+      "<strong>IP Flow Verify</strong>: Kiểm tra NSG allow/deny cho traffic cụ thể",
+      "<strong>Next Hop</strong>: Xem VM sẽ route traffic đi đường nào",
+      "<strong>Connection Monitor</strong>: Continuous monitoring connectivity giữa endpoints",
+      "<strong>Packet Capture</strong>: Capture network packets từ VM",
+      "<strong>NSG Flow Logs</strong>: Ghi 5-tuple decisions vào Storage Account"
+    ]},
+    {icon:"📊",color:"rgba(6,182,212,.15)",title:"Traffic Analytics",points:[
+      "Phân tích NSG Flow Logs trong <strong>Log Analytics workspace</strong>",
+      "Visualize: top talkers, blocked traffic, geographic flow",
+      "Detect open ports, unusual traffic patterns",
+      "Requires NSG Flow Logs enabled + Log Analytics workspace"
+    ]}
+  ],
+  questions:[
+    {q:"Network Watcher Next Hop tool cho biết gì?",opts:["DNS resolution path","Đường route traffic từ VM sẽ đi (next hop type và IP) – troubleshoot routing issues","NSG rules","Bandwidth usage"],ans:1,exp:"Next Hop: input source VM + source IP + destination IP → return next hop type (Internet, VirtualNetwork, VirtualAppliance, VPNGateway, None) và next hop IP. 'None' = traffic dropped."},
+    {q:"Connection Monitor trong Network Watcher làm gì?",opts:["One-time connectivity test","Continuously monitor network connectivity giữa endpoints, alert khi latency tăng hoặc connectivity loss","Monitor DNS","Block connections"],ans:1,exp:"Connection Monitor: probe connectivity giữa source-destination pairs theo configurable interval. Track latency trends, detect failures. Cross-region, cross-subscription. Alert qua Azure Monitor khi threshold exceeded."},
+    {q:"Packet Capture trong Network Watcher cần gì để hoạt động trên VM?",opts:["Không cần gì","Azure Network Watcher Extension phải được cài trên VM","Public IP trên VM","Premium subscription"],ans:1,exp:"Packet Capture yêu cầu Network Watcher Extension (AzureNetworkWatcherExtension) installed trên VM. Extension có thể tự động install hoặc manual. Captures saved sang Storage Account hoặc local VM disk."},
+    {q:"Bạn suspect traffic từ VM bị block bởi NSG nhưng không biết rule nào. Nhanh nhất dùng tool gì?",opts:["Xem tất cả NSG rules thủ công","Network Watcher IP Flow Verify – input src/dst IP, port, protocol → return allow/deny và rule name","Packet Capture","Connection Monitor"],ans:1,exp:"IP Flow Verify là nhanh nhất: input 5-tuple (src IP, dst IP, src port, dst port, protocol) → instant answer: allowed/denied by which NSG rule. Không cần browse qua nhiều NSG rules manually."},
+    {q:"Traffic Analytics yêu cầu gì để hoạt động?",opts:["Chỉ cần Azure Monitor","NSG Flow Logs enabled + Log Analytics Workspace được configured","Azure Sentinel","Network Performance Monitor"],ans:1,exp:"Traffic Analytics prerequisites: (1) NSG Flow Logs enabled (ghi vào Storage Account), (2) Log Analytics Workspace configured, (3) Network Watcher enabled trong region. Data processing delay: 60 minutes."},
+    {q:"Hub and Spoke network design – traffic giữa Spoke A và Spoke B đi như thế nào mặc định?",opts:["Trực tiếp qua peering","Phải qua Hub VNet vì peering không transitive – cần UDR để route Spoke→Hub→Spoke","Qua internet","Qua VPN Gateway"],ans:1,exp:"VNet Peering không transitive: Spoke A peer Hub, Hub peer Spoke B → A và B KHÔNG communicate trực tiếp. Để A→B: UDR trên Spoke A (route B's prefix → Hub Firewall/NVA), UDR trên Spoke B (route A's prefix → Hub). Traffic flows A→Hub→B."},
+    {q:"Bạn muốn xem tất cả inbound traffic đến VM trong 24h qua bị NSG block. Dùng gì?",opts:["Azure Monitor Metrics","NSG Flow Logs + Traffic Analytics hoặc KQL query trên Log Analytics","Azure Advisor","Activity Log"],ans:1,exp:"NSG Flow Logs ghi tất cả allow/deny decisions. Query trong Log Analytics: AzureNetworkAnalytics_CL | where FlowStatus_s == 'D' (Denied) | where TimeGenerated > ago(24h) | where destIP = VM_IP. Traffic Analytics visualize dưới dạng map."},
+    {q:"Network Performance Monitor (NPM) vs Connection Monitor – dùng tool nào mới?",opts:["NPM là mới hơn","Connection Monitor (Network Watcher) là replacement mới cho NPM – richer features, unified experience","Chúng giống nhau","NPM cho on-premises, Connection Monitor cho Azure only"],ans:1,exp:"Connection Monitor là Azure Monitor Network Insights feature thay thế NPM. Support Azure VMs, on-premises (via Network Watcher extension), multi-cloud endpoints. Unified metrics, alerts, topology visualization."},
+    {q:"Khi nào cần enable Network Watcher trong một region?",opts:["Tự động enabled","Phải enable per-region khi muốn dùng Network Watcher features trong region đó","Chỉ cần enable globally một lần","Chỉ cho Premium subscriptions"],ans:1,exp:"Network Watcher: enable per-region. Khi tạo VNet trong region, Azure thường tự tạo NetworkWatcherRG với Network Watcher. Nếu không: manually enable từ Network Watcher blade → Add (chọn subscription + region)."},
+    {q:"VPN Troubleshoot trong Network Watcher dùng để làm gì?",opts:["Configure VPN","Diagnose health và issues của VPN Gateway và connections – connection state, error details","Monitor VPN bandwidth","Backup VPN config"],ans:1,exp:"VPN Troubleshoot: runs diagnostics on VPN Gateway và Connections. Returns status (Healthy/Unhealthy), error codes, recommendations. Logs saved sang Storage Account. Essential first step khi VPN connection drops."}
+  ]
+},
+{
+  id:11, num:"25", title:"Azure Monitor",
+  tag:"Monitoring",
+  knowledge:[
+    {icon:"📊",color:"rgba(99,102,241,.15)",title:"Metrics vs Logs",points:[
+      "<strong>Metrics</strong>: Numerical time-series, 93 ngày retention, near real-time",
+      "<strong>Logs</strong>: Text records với schema, Log Analytics workspace, KQL queries",
+      "<strong>Activity Log</strong>: Control-plane operations (create/delete/update resources), 90 ngày",
+      "<strong>Diagnostic Settings</strong>: Stream resource logs/metrics → Log Analytics / Storage / Event Hub"
+    ]},
+    {icon:"🔤",color:"rgba(6,182,212,.15)",title:"KQL Essentials",points:[
+      "<code>TableName | where condition</code>: Filter rows",
+      "<code>| summarize count() by Column</code>: Group và aggregate",
+      "<code>| project Col1, Col2</code>: Select columns",
+      "<code>| order by Col desc</code>: Sort",
+      "<code>ago(1h)</code>, <code>ago(24h)</code>: Relative time functions"
+    ]},
+    {icon:"🔔",color:"rgba(245,158,11,.15)",title:"Alerts",points:[
+      "<strong>Metric alert</strong>: Threshold trên numeric metric (static hoặc dynamic)",
+      "<strong>Log search alert</strong>: KQL query result count/measure",
+      "<strong>Activity log alert</strong>: Specific Azure operations (VM deleted, NSG changed)",
+      "<strong>Action Group</strong>: Notification (email/SMS/push) + Automation (webhook/Function/Logic App)"
+    ]}
+  ],
+  questions:[
+    {q:"Sự khác biệt chính giữa Azure Monitor Metrics và Logs?",opts:["Metrics có text, Logs có số","Metrics: numerical time-series (93 ngày); Logs: structured records trong Log Analytics, query bằng KQL","Logs nhanh hơn Metrics","Metrics đắt hơn"],ans:1,exp:"Metrics: numbers over time (CPU%, bytes), near real-time, fast aggregation queries, 93 days. Logs: rich structured data, flexible schema, complex KQL queries, longer configurable retention. Different use cases."},
+    {q:"KQL query đúng để lấy errors từ table Event trong 1 giờ qua?",opts:["SELECT * FROM Event WHERE level='Error' AND time>now()-1h","Event | where EventLevelName == 'Error' and TimeGenerated > ago(1h)","GET Event FILTER Error","QUERY Event WHERE level=error"],ans:1,exp:"KQL syntax: TableName | operator chained bằng pipe. 'where' filter, 'ago(1h)' relative time, '==' string comparison. Khác SQL ở pipe syntax và built-in time functions."},
+    {q:"Action Group trong Azure Monitor là gì?",opts:["Nhóm user nhận alert","Tập hợp actions khi alert triggered: notifications (email/SMS/push) và automations (webhook/Function/Logic App/Runbook)","Rule tạo alert","Dashboard"],ans:1,exp:"Action Group reusable: tạo một lần, reuse trong nhiều alert rules. Notifications: email, SMS, voice, push notification. Automated actions: webhook, Azure Function, Logic App, Automation Runbook, ITSM."},
+    {q:"Dynamic Threshold trong Metric Alert khác Static Threshold như thế nào?",opts:["Dynamic không có tác dụng gì","Dynamic: ML học pattern bình thường và alert khi deviate – không cần set giá trị cố định, tự adjust theo seasonality","Static phức tạp hơn","Dynamic chỉ cho Premium"],ans:1,exp:"Dynamic Threshold phân tích historical data (min 3 ngày, max 7 ngày look-back) để learn baseline. Alert khi metric deviate từ learned pattern. Giảm false positives so với arbitrary static threshold."},
+    {q:"Activity Log khác Application Insights như thế nào?",opts:["Giống nhau","Activity Log: control-plane operations (ai tạo/xóa/update Azure resources); App Insights: application performance monitoring (requests, exceptions, dependencies)","App Insights rẻ hơn","Activity Log chỉ cho VMs"],ans:1,exp:"Activity Log = management plane audit trail (ARM operations). App Insights = APM (application-level telemetry). Khác hoàn toàn: Activity Log ai xóa VM; App Insights theo dõi response time của API endpoint."},
+    {q:"Diagnostic Settings trên Azure resource cho phép làm gì?",opts:["Change resource config","Stream resource logs và metrics đến Log Analytics, Storage Account, hoặc Event Hub","Monitor billing","Backup resource"],ans:1,exp:"Diagnostic Settings: choose log/metric categories → choose destinations (up to 5: Log Analytics workspace, Storage Account, Event Hub, Partner solution). Cần enable per-resource, không automatic."},
+    {q:"Log Search Alert rule evaluation hoạt động như thế nào?",opts:["Real-time monitoring","Scheduled evaluation: KQL query chạy theo frequency được set (5 min, 15 min...), nếu result vượt threshold → fire alert","Alert khi log xuất hiện ngay lập tức","Chỉ check một lần mỗi ngày"],ans:1,exp:"Log Search Alert: chạy KQL query theo schedule (evaluation frequency). Time window (lookback period) for aggregation. Khi result count hoặc measure vượt threshold → trigger Action Group. Có delay theo evaluation frequency."},
+    {q:"Azure Monitor Workbooks khác Dashboard như thế nào?",opts:["Giống nhau","Workbooks: interactive parametrized reports, combine queries+metrics+text, drill-down; Dashboard: simple collection of pinned tiles","Dashboard mạnh hơn","Workbooks chỉ cho developers"],ans:1,exp:"Workbooks: rich investigation reports với dropdown parameters, KQL queries, metrics charts, text sections, nested workbooks. Dùng cho incident investigation, capacity planning. Dashboard: at-a-glance operational view."},
+    {q:"Bạn muốn alert khi ai đó xóa NSG rule. Dùng loại alert nào?",opts:["Metric alert","Log Search Alert","Activity Log Alert – monitor operation 'Delete security rule'","Smart Detection"],ans:2,exp:"Activity Log Alert: monitor specific ARM operations. Set: Event category=Administrative, Resource type=NSG, Operation name='Delete security rule'. Fires ngay khi operation occurs (no delay). Perfect cho security monitoring."},
+    {q:"Container Insights trong Azure Monitor dùng để làm gì?",opts:["Monitor ACR","Monitor AKS cluster: node/pod metrics, container logs, health, pre-built workbooks","Monitor ACI billing","Create container images"],ans:1,exp:"Container Insights: install Azure Monitor Agent trên AKS nodes → collect node CPU/memory, pod metrics, container stdout/stderr logs. Pre-built workbooks cho cluster health, node utilization, deployment status."}
+  ]
+},
+{
+  id:12, num:"26", title:"Azure Backup & Site Recovery",
+  tag:"BCDR",
+  knowledge:[
+    {icon:"💾",color:"rgba(99,102,241,.15)",title:"Azure Backup Overview",points:[
+      "<strong>Recovery Services Vault</strong>: Container cho backup data và ASR replication",
+      "<strong>Backup Center</strong>: Unified management view qua tất cả subscriptions/vaults",
+      "<strong>MARS agent</strong>: Backup files/folders/System State từ on-premises Windows",
+      "<strong>MABS</strong>: On-premises backup server cho workloads phức tạp",
+      "Soft delete: 14 ngày retention sau khi backup item bị xóa"
+    ]},
+    {icon:"🔄",color:"rgba(6,182,212,.15)",title:"Azure Site Recovery (ASR)",points:[
+      "Continuous replication cho DR – RPO thấp (< 2 giờ Azure-to-Azure)",
+      "<strong>Test Failover</strong>: Isolated network, không affect production replication",
+      "<strong>Planned Failover</strong>: Graceful migration, zero data loss",
+      "<strong>Unplanned Failover</strong>: Emergency, potential data loss up to RPO",
+      "Workflow: Failover → Commit → Re-protect → Failback"
+    ]},
+    {icon:"📋",color:"rgba(245,158,11,.15)",title:"RPO & RTO",points:[
+      "<strong>RPO</strong> (Recovery Point Objective): Bao nhiêu data loss là acceptable?",
+      "<strong>RTO</strong> (Recovery Time Objective): Cần restore xong trong bao lâu?",
+      "Lower RPO = backup/replicate thường xuyên hơn = tốn chi phí hơn",
+      "Lower RTO = cần infrastructure DR phức tạp hơn = tốn tiền hơn",
+      "Azure Backup: RPO theo backup frequency (daily/hourly)"
+    ]}
+  ],
+  questions:[
+    {q:"RPO và RTO khác nhau như thế nào?",opts:["Giống nhau","RPO: data loss tối đa acceptable; RTO: thời gian tối đa để restore service sau sự cố","RTO là data loss, RPO là recovery time","Chỉ RPO quan trọng"],ans:1,exp:"RPO = bao nhiêu data loss OK? Backup mỗi 4h → RPO tối đa 4h. RTO = cần restore xong trong bao lâu? RTO 15 min → phải có automated failover. Lower RPO/RTO → tốn chi phí infrastructure hơn."},
+    {q:"Test Failover trong ASR khác Planned Failover như thế nào?",opts:["Giống nhau","Test Failover: isolated test network, production replication tiếp tục; Planned Failover: actual migration, replication có thể stop","Planned Failover nhanh hơn","Test Failover xóa production VM"],ans:1,exp:"Test Failover: tạo test VMs trong isolated VNet, verify app works, cleanup sau khi xong, production replication KHÔNG bị ảnh hưởng. Planned Failover: actual cutover, sync lần cuối trước khi stop replication."},
+    {q:"Sau khi failover trong ASR, bước tiếp theo để setup replication ngược lại là gì?",opts:["Tự động","Commit failover → Re-protect (setup reverse replication DR→Original) → Failback → Commit failback","Tạo mới vault","Xóa replication cũ"],ans:1,exp:"ASR workflow: Failover (cutover) → Verify app works in DR → Commit (finalize, cannot revert) → Re-protect (setup reverse replication) → Failback (fail back to original) → Commit failback. Sequential steps."},
+    {q:"MARS agent trên on-premises backup gì?",opts:["Toàn bộ VMs","Files, folders, và System State từ Windows servers on-premises","SQL databases chỉ","Linux servers"],ans:1,exp:"MARS (Microsoft Azure Recovery Services) agent: lightweight agent cài trên Windows machine. Backup: files, folders, system state (cho BMR). Không phụ thuộc Hyper-V/VMware. Lên đến 3 backups/ngày."},
+    {q:"Backup Center trong Azure Backup cung cấp gì?",opts:["Tính năng backup mới","Unified monitoring và management cho tất cả backup workloads qua subscriptions, vaults, và workload types","Cheaper pricing","Auto-configure backup"],ans:1,exp:"Backup Center: single pane of glass. View jobs status across all vaults, configure policies, monitor compliance, analyze cost, govern backup estate. Filter by subscription, vault, datasource type, region."},
+    {q:"Instant Restore trong Azure VM Backup dùng gì?",opts:["Vault storage","Snapshot tier (retained 1-5 ngày) – restore trong minutes mà không cần download từ vault","SSD cache","Off-site storage"],ans:1,exp:"Instant Restore: snapshots stored locally (1-5 days theo policy). Restore từ snapshot: minutes. Restore từ vault: hours (phải download data). Tradeoff: snapshot storage tốn thêm chi phí nhưng faster recovery."},
+    {q:"Soft delete cho VM backup protect điều gì?",opts:["Encrypt backups","Backup data retained 14 ngày sau khi bị xóa – bảo vệ chống ransomware xóa backups và accidental deletion","Auto backup mỗi giờ","Version control cho backups"],ans:1,exp:"Soft delete: delete backup item → soft-deleted state (14 ngày). Trong 14 ngày: có thể restore, charge 50% of original cost. After 14 days: hard delete. Microsoft recommend keep soft delete enabled."},
+    {q:"ASR replication cho Azure VM (Azure-to-Azure) đi qua đâu?",opts:["Public internet","Azure backbone network, data landed vào cache/staging Storage Account trong target region","VPN Gateway bắt buộc","ExpressRoute bắt buộc"],ans:1,exp:"ASR Azure-to-Azure: initial replication và delta changes đi qua Azure backbone (không qua internet). Cache storage account trong target region nhận data, sau đó vào managed disks. Không cần VPN/ExpressRoute."},
+    {q:"Cross-Region Restore trong Azure Backup yêu cầu gì?",opts:["LRS vault","GRS (Geo-Redundant Storage) Recovery Services Vault","ZRS vault","Premium vault"],ans:1,exp:"Cross-Region Restore: restore VM sang secondary paired region. Yêu cầu GRS vault (data replicated sang secondary). LRS vault: backup data chỉ trong primary region, không support CRR. GRS đắt hơn LRS ~2x."},
+    {q:"Bạn cần backup Azure Files share. Backup được stored ở đâu?",opts:["Separate storage account","Snapshots trong cùng storage account, metadata trong Recovery Services Vault","Azure Blob riêng","On-premises"],ans:1,exp:"Azure Files Backup: sử dụng storage account snapshots. Snapshot data stored trong same storage account (không tính vào quota). Metadata (schedule, retention) managed trong Recovery Services Vault. Cost: chỉ delta changes."}
+  ]
+}
+];
+
+// STATE
+let currentSection = null;
+let currentTab = 'knowledge';
+let sectionState = {};
+
+SECTIONS.forEach(s => {
+  sectionState[s.id] = { answered: {}, correct: 0 };
+});
+
+function init() {
+  document.getElementById('totalSections').textContent = SECTIONS.length;
+  document.getElementById('totalQ').textContent = SECTIONS.reduce((a,s) => a + s.questions.length, 0);
+  buildNav();
+  buildGrid();
+  updateHomeDone();
+}
+
+function buildNav() {
+  const list = document.getElementById('navList');
+  list.innerHTML = SECTIONS.map(s => `
+    <div class="nav-item" id="nav-${s.id}" onclick="loadSection(${s.id})">
+      <span class="nav-num">${s.num}</span>
+      <span class="nav-title">${s.title}</span>
+      <span class="nav-score" id="navscore-${s.id}"></span>
+    </div>`).join('');
+}
+
+function buildGrid() {
+  const grid = document.getElementById('sectionGrid');
+  grid.innerHTML = SECTIONS.map(s => `
+    <div class="section-card" onclick="loadSection(${s.id})">
+      <span class="sc-num">${s.num}</span>
+      <div class="sc-info">
+        <div class="sc-title">${s.title}</div>
+        <div class="sc-sub">${s.tag} · ${s.questions.length} câu hỏi</div>
+      </div>
+      <span class="sc-arrow">→</span>
+    </div>`).join('');
+}
+
+function showHome(el) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('homeScreen').classList.add('visible');
+  document.getElementById('sectionView').style.display = 'none';
+  currentSection = null;
+  updateHomeDone();
+}
+
+function updateHomeDone() {
+  let done = 0;
+  SECTIONS.forEach(s => {
+    done += Object.keys(sectionState[s.id].answered).length;
+  });
+  document.getElementById('totalDone').textContent = done;
+}
+
+function loadSection(id) {
+  currentSection = id;
+  const s = SECTIONS.find(x => x.id === id);
+  
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('nav-' + id)?.classList.add('active');
+  
+  document.getElementById('homeScreen').classList.remove('visible');
+  document.getElementById('sectionView').style.display = 'block';
+  
+  document.getElementById('viewTag').textContent = `Section ${s.num} · ${s.tag}`;
+  document.getElementById('viewTitle').textContent = s.title;
+  document.getElementById('viewMeta').textContent = `${s.knowledge.length} nhóm kiến thức · ${s.questions.length} câu hỏi`;
+  
+  currentTab = 'knowledge';
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===0));
+  
+  renderKnowledge(s);
+  renderQuiz(s);
+  
+  document.getElementById('knowledgePanel').classList.add('visible');
+  document.getElementById('quizPanel').classList.remove('visible');
+  
+  document.querySelector('.main').scrollTop = 0;
+}
+
+function switchTab(tab, btn) {
+  currentTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('knowledgePanel').classList.toggle('visible', tab==='knowledge');
+  document.getElementById('quizPanel').classList.toggle('visible', tab==='quiz');
+}
+
+function renderKnowledge(s) {
+  const panel = document.getElementById('knowledgePanel');
+  panel.innerHTML = `<div class="knowledge-grid">${s.knowledge.map(k => `
+    <div class="k-card">
+      <div class="k-card-header">
+        <div class="k-icon" style="background:${k.color}">${k.icon}</div>
+        <div class="k-card-title">${k.title}</div>
+      </div>
+      <div class="k-points">${k.points.map(p => `<div class="k-point">${p}</div>`).join('')}</div>
+    </div>`).join('')}</div>`;
+}
+
+function renderQuiz(s) {
+  const st = sectionState[s.id];
+  const panel = document.getElementById('quizPanel');
+  const answered = Object.keys(st.answered).length;
+  const pct = answered > 0 ? Math.round(st.correct/answered*100) : 0;
+  
+  panel.innerHTML = `
+    <div class="quiz-score-bar">
+      <div class="score-box"><div class="score-val" id="sc-a">${answered}</div><div class="score-lbl">Đã làm</div></div>
+      <div class="score-box"><div class="score-val" id="sc-c" style="color:${answered>0?(pct>=70?'var(--green)':pct>=50?'var(--accent3)':'var(--red)'):'var(--text)'}">${st.correct}</div><div class="score-lbl">Đúng</div></div>
+      <div class="score-box"><div class="score-val" id="sc-w">${answered - st.correct}</div><div class="score-lbl">Sai</div></div>
+      <div class="score-box"><div class="score-val" id="sc-p">${answered>0?pct+'%':'—'}</div><div class="score-lbl">Tỉ lệ</div></div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-bg"><div class="prog-fill" id="pf" style="width:${Math.round(answered/s.questions.length*100)}%"></div></div>
+      <div class="prog-txt">${answered}/${s.questions.length} câu đã làm</div>
+    </div>
+    ${s.questions.map((q,qi) => {
+      const userAns = st.answered[qi];
+      const done = userAns !== undefined;
+      return `<div class="q-card ${done?'answered':''}" id="qc${s.id}-${qi}">
+        <div class="q-num">CÂU ${qi+1} / ${s.questions.length}</div>
+        <div class="q-text">${q.q}</div>
+        <div class="opts">${q.opts.map((o,oi) => {
+          let cls = '';
+          if(done) { if(oi===q.ans) cls='correct'; else if(oi===userAns) cls='wrong'; }
+          return `<button class="opt ${cls}" id="o${s.id}-${qi}-${oi}" onclick="pick(${s.id},${qi},${oi})" ${done?'disabled':''}>${'ABCD'[oi]}. ${o}</button>`;
+        }).join('')}</div>
+        <div class="explain" id="ex${s.id}-${qi}" style="${done?'display:block':'display:none'}">💡 <strong>Giải thích:</strong> ${q.exp}</div>
+      </div>`;
+    }).join('')}`;
+}
+
+function pick(sid, qi, chosen) {
+  const st = sectionState[sid];
+  if(st.answered[qi] !== undefined) return;
+  
+  const s = SECTIONS.find(x => x.id === sid);
+  st.answered[qi] = chosen;
+  if(chosen === s.questions[qi].ans) st.correct++;
+  
+  s.questions[qi].opts.forEach((_,oi) => {
+    const btn = document.getElementById(`o${sid}-${qi}-${oi}`);
+    if(btn) {
+      btn.disabled = true;
+      if(oi === s.questions[qi].ans) btn.classList.add('correct');
+      else if(oi === chosen) btn.classList.add('wrong');
+    }
+  });
+  
+  const ex = document.getElementById(`ex${sid}-${qi}`);
+  if(ex) ex.style.display = 'block';
+  
+  updateQuizScore(sid, s);
+  updateNavScore(sid);
+  updateHomeDone();
+}
+
+function updateQuizScore(sid, s) {
+  const st = sectionState[sid];
+  const answered = Object.keys(st.answered).length;
+  const pct = answered > 0 ? Math.round(st.correct/answered*100) : 0;
+  
+  const se = id => { const e=document.getElementById(id); if(e) e.textContent=arguments[1]; };
+  document.getElementById('sc-a') && (document.getElementById('sc-a').textContent = answered);
+  document.getElementById('sc-c') && (document.getElementById('sc-c').textContent = st.correct);
+  document.getElementById('sc-w') && (document.getElementById('sc-w').textContent = answered - st.correct);
+  document.getElementById('sc-p') && (document.getElementById('sc-p').textContent = answered>0?pct+'%':'—');
+  
+  const cv = document.getElementById('sc-c');
+  if(cv && answered > 0) cv.style.color = pct>=70?'var(--green)':pct>=50?'var(--accent3)':'var(--red)';
+  
+  const pf = document.getElementById('pf');
+  if(pf) pf.style.width = Math.round(answered/s.questions.length*100)+'%';
+  
+  const pt = document.querySelector('.prog-txt');
+  if(pt) pt.textContent = `${answered}/${s.questions.length} câu đã làm`;
+}
+
+function updateNavScore(sid) {
+  const st = sectionState[sid];
+  const answered = Object.keys(st.answered).length;
+  const el = document.getElementById('navscore-' + sid);
+  if(el && answered > 0) {
+    const pct = Math.round(st.correct/answered*100);
+    el.textContent = pct + '%';
+    el.style.color = pct>=70?'var(--green)':pct>=50?'var(--accent3)':'var(--red)';
+  }
+}
+
+init();
+</script>
+</body>
+</html>
